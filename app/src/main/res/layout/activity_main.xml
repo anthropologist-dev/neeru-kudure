@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_header"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🐴💧 ನೀರು ಕುದುರೆ"
+                android:textColor="#FFFFFF"
+                android:textSize="30sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Neeru Kudure · your cheerful Kannada water reminder"
+                android:textColor="#DDEEFF"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvGlasses"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnAddGlass"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="+1 ಲೋಟ ಕುಡಿದೆ" />
+
+                <Button
+                    android:id="@+id/btnRemoveGlass"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="−1" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvNext"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Name -->
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="Your name (ನಿಮ್ಮ ಹೆಸರು)" />
+
+            <EditText
+                android:id="@+id/etName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="e.g. ಸುವ್ರತ್"
+                android:inputType="textPersonName"
+                android:maxLines="1" />
+
+            <TextView
+                style="@style/Hint"
+                android:text="Tip: type the name in Kannada letters so the voice says it correctly." />
+        </LinearLayout>
+
+        <!-- Schedule -->
+        <LinearLayout style="@style/Card">
+
+            <Switch
+                android:id="@+id/swEnabled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Reminders ON"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_marginTop="12dp"
+                android:text="Time window" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnStart"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+
+                <Button
+                    android:id="@+id/btnEnd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_marginTop="12dp"
+                android:text="How often" />
+
+            <Spinner
+                android:id="@+id/spInterval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_marginTop="12dp"
+                android:text="Days" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <ToggleButton android:id="@+id/dayMon" style="@style/Day" android:textOn="Mo" android:textOff="Mo" />
+                <ToggleButton android:id="@+id/dayTue" style="@style/Day" android:textOn="Tu" android:textOff="Tu" />
+                <ToggleButton android:id="@+id/dayWed" style="@style/Day" android:textOn="We" android:textOff="We" />
+                <ToggleButton android:id="@+id/dayThu" style="@style/Day" android:textOn="Th" android:textOff="Th" />
+                <ToggleButton android:id="@+id/dayFri" style="@style/Day" android:textOn="Fr" android:textOff="Fr" />
+                <ToggleButton android:id="@+id/daySat" style="@style/Day" android:textOn="Sa" android:textOff="Sa" />
+                <ToggleButton android:id="@+id/daySun" style="@style/Day" android:textOn="Su" android:textOff="Su" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Voice -->
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="Voice" />
+
+            <TextView
+                android:id="@+id/tvVoice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Checking Kannada voice…"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/btnInstallVoice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Install Kannada voice"
+                android:visibility="gone" />
+
+            <TextView
+                style="@style/SectionTitle"
+                android:layout_marginTop="12dp"
+                android:text="Speaking speed" />
+
+            <Spinner
+                android:id="@+id/spSpeed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <Switch
+                android:id="@+id/swSilent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Speak even when phone is on silent / vibrate" />
+
+            <Button
+                android:id="@+id/btnTest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="🔊 Test voice now" />
+        </LinearLayout>
+
+        <!-- Custom lines -->
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="Your own funny lines (optional)" />
+
+            <EditText
+                android:id="@+id/etCustom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:hint="One line per reminder. Use {name} for the name.\ne.g. {name}, ಅಮ್ಮ ಹೇಳಿದ್ದಾರೆ ನೀರು ಕುಡಿ ಅಂತ!"
+                android:inputType="textMultiLine"
+                android:minLines="3" />
+
+            <TextView
+                style="@style/Hint"
+                android:text="These get mixed in with the built-in Kannada lines." />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="@color/primary"
+            android:text="Save &amp; start reminders"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <!-- Reliability -->
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="Make reminders reliable" />
+
+            <Button
+                android:id="@+id/btnExact"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Allow on-time alarms"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnBattery"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Battery settings" />
+
+            <TextView
+                style="@style/Hint"
+                android:text="On Xiaomi, Oppo, Vivo, Realme and Samsung phones, set this app to Don&#8217;t optimise / No restrictions so reminders keep running in the background." />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
